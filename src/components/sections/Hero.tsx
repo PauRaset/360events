@@ -7,6 +7,7 @@ import { GradientImage } from '@/components/ui/GradientImage';
 import { Equalizer } from '@/components/ui/Equalizer';
 import { Arc } from '@/components/ui/Arc';
 import { IconArrowRight } from '@/components/ui/Icons';
+import { HeroArtistCarousel } from './HeroArtistCarousel';
 import { cn } from '@/lib/utils';
 
 export type HeroArtista = {
@@ -213,21 +214,8 @@ export function Hero({ artistes }: { artistes: HeroArtista[] }) {
               </span>
             </motion.div>
 
-            {/* Mòbil/tauleta: fila circular lliscant */}
-            <div className="lg:hidden">
-              <div className="-mx-5 flex snap-x snap-mandatory items-end gap-6 overflow-x-auto px-5 pb-9 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {deck.map((a, i) => (
-                  <div key={a.slug} className="shrink-0 snap-center pb-4">
-                    <Orb
-                      a={a}
-                      i={i}
-                      float={false}
-                      sizeClass={i === 0 ? 'h-52 w-52' : 'h-40 w-40'}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Mòbil/tauleta: carrusel amb artista central més gran */}
+            <HeroArtistCarousel artistes={deck} />
           </>
         )}
       </div>
