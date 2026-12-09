@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Hero } from '@/components/sections/Hero';
+import { prisma } from '@/lib/prisma';
+import { Hero, type HeroArtista } from '@/components/sections/Hero';
 import { QuiSom } from '@/components/sections/QuiSom';
 import { Serveis } from '@/components/sections/Serveis';
 import { ArtistesDestacats } from '@/components/sections/ArtistesDestacats';
@@ -19,7 +20,27 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Artistes per al hero: destacats i actius; si no n'hi ha, els actius.
+  let heroArtistes = await prisma.artista.findMany({
+    where: { actiu: true, destacat: true },
+    orderBy: { nom: 'asc' },
+    take: 3,
+  });
+  if (heroArtistes.length === 0) {
+    heroArtistes = await prisma.artista.findMany({
+      where: { actiu: true },
+      orderBy: { createdAt: 'desc' },
+      take: 3,
+    });
+  }
+  const artistes: HeroArtista[] = heroArtistes.map((a) => ({
+    slug: a.slug,
+    nom: a.nom,
+    categoria: a.categoria,
+    foto: a.fotos[0] ?? null,
+  }));
+
   return (
     <>
       <script
@@ -29,7 +50,7 @@ export default function HomePage() {
           __html: JSON.stringify(localBusinessJsonLd()),
         }}
       />
-      <Hero />
+      <Hero artistes={artistes} />
       <QuiSom />
       <Serveis />
       <ArtistesDestacats />
