@@ -34,8 +34,10 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    document.body.classList.toggle('nav-open', open);
     return () => {
       document.body.style.overflow = '';
+      document.body.classList.remove('nav-open');
     };
   }, [open]);
 
@@ -162,7 +164,7 @@ export function Navbar() {
                 <Button
                   href="/contacte"
                   onClick={() => setOpen(false)}
-                  className="w-full py-4 text-base"
+                  className="w-full py-4 text-[1rem]"
                 >
                   Demana pressupost gratuït
                 </Button>

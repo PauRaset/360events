@@ -29,6 +29,14 @@
     overflow-x: hidden;
   }
 
+  /* Amaga el botó flotant de WhatsApp quan el menú mòbil és obert
+     (el menú ja ofereix el seu propi accés a WhatsApp) */
+  body.nav-open [data-wa-fab] {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
   h1,
   h2,
   h3,

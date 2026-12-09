@@ -49,7 +49,7 @@ export function ArtistCard({
       <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-2.5 p-4 sm:p-6">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-sky sm:text-[0.8rem]">{tag}</p>
-          <h3 className="mt-1 font-display text-base font-extrabold leading-[1.1] text-white sm:text-[1.6rem]">
+          <h3 className="mt-1 font-display text-[1rem] font-extrabold leading-[1.1] text-white sm:text-[1.6rem]">
             {nom}
           </h3>
         </div>

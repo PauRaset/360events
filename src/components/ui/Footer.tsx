@@ -33,7 +33,7 @@ export function Footer() {
           </div>
           <Link
             href="/contacte"
-            className="btn-warm h-14 px-7 text-base"
+            className="btn-warm h-14 px-7 text-[1rem]"
           >
             Comencem?
           </Link>
@@ -63,7 +63,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Serveis">
-            <h3 className="font-display text-base font-bold text-white">Serveis</h3>
+            <h3 className="font-display text-[1rem] font-bold text-white">Serveis</h3>
             <ul className="mt-5 space-y-3">
               {footerServices.map((s) => (
                 <li key={s.href}>
@@ -79,7 +79,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Empresa">
-            <h3 className="font-display text-base font-bold text-white">Empresa</h3>
+            <h3 className="font-display text-[1rem] font-bold text-white">Empresa</h3>
             <ul className="mt-5 space-y-3">
               {footerCompany.map((s) => (
                 <li key={s.href}>
@@ -95,7 +95,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <h3 className="font-display text-base font-bold text-white">Contacte</h3>
+            <h3 className="font-display text-[1rem] font-bold text-white">Contacte</h3>
             <ul className="mt-5 space-y-3 text-sm text-cloud-soft">
               <li>
                 <a href={site.contact.phoneHref} className="transition-colors hover:text-white">

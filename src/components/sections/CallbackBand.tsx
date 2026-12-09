@@ -111,7 +111,7 @@ export function CallbackBand() {
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="btn-warm h-14 shrink-0 px-7 text-base disabled:cursor-not-allowed disabled:opacity-70"
+                    className="btn-warm h-14 shrink-0 px-7 text-[1rem] disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {status === 'loading' ? 'Enviant…' : 'Truqueu-me'}
                   </button>

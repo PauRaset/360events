@@ -88,9 +88,9 @@ export function Hero({ artistes }: { artistes: HeroArtista[] }) {
         <div className="absolute right-[-15%] top-[6%] h-[55%] w-[55%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,107,53,0.08),transparent_60%)]" />
       </div>
 
-      <div className="container-page relative grid items-center gap-10 pb-16 pt-28 lg:min-h-[94svh] lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:pb-24 lg:pt-32">
+      <div className="container-page relative flex flex-col gap-10 pb-16 pt-28 lg:grid lg:min-h-[94svh] lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-8 lg:pb-24 lg:pt-32">
         {/* Missatge */}
-        <div className="max-w-xl">
+        <div className="w-full min-w-0 max-w-xl">
           <motion.span
             {...rise(0)}
             className="inline-flex items-center gap-2.5 rounded-full border border-ink/[0.08] bg-white px-4 py-2 text-sm font-semibold text-blue shadow-lift-soft"
@@ -118,7 +118,7 @@ export function Hero({ artistes }: { artistes: HeroArtista[] }) {
 
           <motion.p
             {...rise(0.16)}
-            className="mt-6 max-w-lg text-base leading-relaxed text-ink-soft sm:text-lg"
+            className="mt-6 max-w-lg text-[1rem] leading-relaxed text-ink-soft sm:text-lg"
           >
             Contractem artistes, produïm espectacles i lloguem so i il·luminació
             perquè cada casament, festa major o esdeveniment d’empresa sigui
@@ -169,18 +169,18 @@ export function Hero({ artistes }: { artistes: HeroArtista[] }) {
                   })}
               className="relative hidden h-[560px] lg:block"
             >
-              <Arc
-                className="absolute left-1/2 top-1/2 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2 opacity-70"
-                spin={!reduce}
-                dash="420 150"
-                width={1.5}
-              />
-              <Arc
-                className="absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 opacity-40"
-                stroke="url(#arc-warm)"
-                dash="120 320"
-                width={2}
-              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2"
+              >
+                <Arc className="h-full w-full opacity-70" spin={!reduce} dash="420 150" width={1.5} />
+              </div>
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2"
+              >
+                <Arc className="h-full w-full opacity-40" stroke="url(#arc-warm)" dash="120 320" width={2} />
+              </div>
               {deck[0] && (
                 <Orb
                   a={deck[0]}
@@ -215,9 +215,9 @@ export function Hero({ artistes }: { artistes: HeroArtista[] }) {
 
             {/* Mòbil/tauleta: fila circular lliscant */}
             <div className="lg:hidden">
-              <div className="-mx-5 flex snap-x snap-mandatory items-end gap-6 overflow-x-auto px-5 pb-6 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="-mx-5 flex snap-x snap-mandatory items-end gap-6 overflow-x-auto px-5 pb-9 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {deck.map((a, i) => (
-                  <div key={a.slug} className="shrink-0 snap-center pb-3">
+                  <div key={a.slug} className="shrink-0 snap-center pb-4">
                     <Orb
                       a={a}
                       i={i}

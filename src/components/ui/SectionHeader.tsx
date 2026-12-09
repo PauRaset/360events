@@ -58,7 +58,7 @@ export function SectionHeader({
         {lead ? (
           <p
             className={cn(
-              'mt-5 max-w-xl text-base leading-relaxed sm:text-lg',
+              'mt-5 max-w-xl text-[1rem] leading-relaxed sm:text-lg',
               dark ? 'text-cloud-soft' : 'text-ink-soft',
             )}
           >
