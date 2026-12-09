@@ -1,30 +1,33 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, Caveat } from 'next/font/google';
+import localFont from 'next/font/local';
 import '@/styles/globals.css';
 import { site } from '@/lib/site';
 
+// Fonts allotjades localment (woff2 variables, subconjunt llatí) perquè el
+// build no depengui de descarregar-les de Google en temps de compilació.
+
 // Display · caràcter editorial, viu
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+const display = localFont({
+  src: './fonts/BricolageGrotesque.woff2',
   variable: '--font-display',
   display: 'swap',
+  weight: '200 800',
 });
 
 // Cos · càlid, humà, molt llegible
-const body = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const body = localFont({
+  src: './fonts/PlusJakartaSans.woff2',
   variable: '--font-body',
   display: 'swap',
+  weight: '400 700',
 });
 
 // Accent manuscrit · l'espurna humana (ús molt puntual)
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['500', '700'],
+const caveat = localFont({
+  src: './fonts/Caveat.woff2',
   variable: '--font-accent',
   display: 'swap',
+  weight: '500 700',
 });
 
 export const metadata: Metadata = {
