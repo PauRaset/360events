@@ -1,25 +1,29 @@
 import type { Metadata, Viewport } from 'next';
-import { Sora, Inter, Caveat } from 'next/font/google';
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, Caveat } from 'next/font/google';
 import '@/styles/globals.css';
 import { site } from '@/lib/site';
 
-const sora = Sora({
+// Display · caràcter editorial, viu
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-sora',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
-const inter = Inter({
+// Cos · càlid, humà, molt llegible
+const body = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
   display: 'swap',
 });
 
+// Accent manuscrit · l'espurna humana (ús molt puntual)
 const caveat = Caveat({
   subsets: ['latin'],
   weight: ['500', '700'],
-  variable: '--font-caveat',
+  variable: '--font-accent',
   display: 'swap',
 });
 
@@ -59,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#05070F',
+  themeColor: '#0062D6',
   width: 'device-width',
   initialScale: 1,
 };
@@ -72,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="ca"
-      className={`${sora.variable} ${inter.variable} ${caveat.variable}`}
+      className={`${display.variable} ${body.variable} ${caveat.variable}`}
     >
       <body>{children}</body>
     </html>

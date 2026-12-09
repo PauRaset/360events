@@ -80,7 +80,7 @@ export default function CasamentsPage() {
         title={
           <>
             La banda sonora del{' '}
-            <span className="heading-gradient">vostre gran dia</span>
+            <span className="text-blue-wash">vostre gran dia</span>
           </>
         }
         subtitle="De la cerimònia a l’última cançó, posem música, llums i emoció perquè el vostre casament sigui exactament com l’heu somiat."
@@ -96,7 +96,7 @@ export default function CasamentsPage() {
           <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
             Acompanyem cada moment
           </h2>
-          <p className="mt-4 text-text-gray">
+          <p className="mt-4 text-ink-soft">
             Adaptem la música i la producció a l’estil del vostre casament.
           </p>
         </Reveal>

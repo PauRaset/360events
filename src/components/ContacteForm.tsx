@@ -8,9 +8,9 @@ import { IconArrowRight } from '@/components/ui/Icons';
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 const inputCls =
-  'w-full rounded-xl border border-white/15 bg-base/60 px-4 py-3 text-platinum placeholder:text-text-gray transition-colors focus:border-electric focus:outline-none';
-const labelCls = 'mb-1.5 block text-sm font-medium text-silver';
-const errorCls = 'mt-1 text-xs text-red-400';
+  'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft transition-colors focus:border-blue focus:outline-none';
+const labelCls = 'mb-1.5 block text-sm font-medium text-ink-soft';
+const errorCls = 'mt-1 text-xs text-red-500';
 
 export function ContacteForm({ defaultAssumpte = '' }: { defaultAssumpte?: string }) {
   const [status, setStatus] = useState<Status>('idle');
@@ -61,15 +61,15 @@ export function ContacteForm({ defaultAssumpte = '' }: { defaultAssumpte?: strin
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="panel flex flex-col items-center gap-4 p-10 text-center"
+        className="surface flex flex-col items-center gap-4 p-10 text-center"
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-electric/40 bg-electric/10 text-electric-bright">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full border bg-blue-100 text-blue">
           <IconArrowRight className="h-7 w-7" />
         </span>
-        <h3 className="font-display text-2xl font-bold text-platinum">
+        <h3 className="font-display text-2xl font-bold text-ink">
           Missatge enviat!
         </h3>
-        <p className="max-w-md text-text-gray">
+        <p className="max-w-md text-ink-soft">
           Hem rebut el teu missatge, et respondrem aviat. Gràcies per contactar
           amb 360Events! 🎉
         </p>
@@ -78,7 +78,7 @@ export function ContacteForm({ defaultAssumpte = '' }: { defaultAssumpte?: strin
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="panel p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="surface p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="nom" className={labelCls}>
@@ -105,7 +105,7 @@ export function ContacteForm({ defaultAssumpte = '' }: { defaultAssumpte?: strin
 
         <div>
           <label htmlFor="telefon" className={labelCls}>
-            Telèfon <span className="text-text-gray">(opcional)</span>
+            Telèfon <span className="text-ink-soft">(opcional)</span>
           </label>
           <input
             id="telefon"
@@ -155,7 +155,7 @@ export function ContacteForm({ defaultAssumpte = '' }: { defaultAssumpte?: strin
       </div>
 
       {status === 'error' && serverError && (
-        <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
           Ups! No hem pogut enviar el missatge ({serverError}). Torna-ho a provar
           o truca’ns directament.
         </p>

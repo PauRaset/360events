@@ -1,15 +1,17 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { Arc } from '@/components/ui/Arc';
 import { IconMic, IconSpeaker, IconSparkles, IconArrowRight } from '@/components/ui/Icons';
 
 const services = [
   {
     Icon: IconMic,
     title: 'Contractació artística',
-    text: 'DJs, grups, solistes i espectacles seleccionats per a cada moment de la festa.',
+    text: 'DJs, grups, solistes i espectacles seleccionats un a un per a cada moment de la festa.',
     href: '/artistes',
     chips: ['DJs', 'Música en directe', 'Tributs', 'Animació'],
+    accent: 'blue',
   },
   {
     Icon: IconSpeaker,
@@ -17,6 +19,7 @@ const services = [
     text: 'So i il·luminació professional, muntatge inclòs, per a esdeveniments petits i mitjans.',
     href: '/lloguer-equips',
     chips: ['So', 'Il·luminació', 'Escenaris', 'DJ booth'],
+    accent: 'warm',
   },
   {
     Icon: IconSparkles,
@@ -24,57 +27,66 @@ const services = [
     text: 'Coordinació tècnica i creativa de principi a fi perquè tot surti rodó.',
     href: '/contacte',
     chips: ['Tècnics', 'Muntatge', 'Coordinació', 'Logística'],
+    accent: 'blue',
   },
 ];
 
 export function Serveis() {
   return (
-    <section id="serveis" className="relative py-20 sm:py-28">
+    <section id="serveis" className="section section-dark">
       <div className="container-page">
         <SectionHeader
+          tone="dark"
           kicker="Què fem"
-          title={
-            <>
-              Solucions <span className="text-stage">360°</span> per al teu
-              esdeveniment
-            </>
-          }
-          lead="Un sol equip per a la part artística, la tècnica i la producció. Tria per on comences."
+          title="Un sol equip per a tot l’esdeveniment"
+          lead="La part artística, la tècnica i la producció. Tria per on vols començar."
         />
 
-        <div className="mt-10 grid gap-4 sm:gap-6 md:grid-cols-3">
+        <div className="mt-12 border-t border-white/10">
           {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
+            <Reveal key={s.title} delay={i * 0.06}>
               <Link
                 href={s.href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white/10 bg-panel/60 p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-transparent sm:p-8"
+                className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-white/10 py-7 transition-colors hover:bg-white/[0.03] sm:gap-8 sm:py-9"
               >
-                {/* Vora degradada al hover */}
-                <span className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:linear-gradient(130deg,rgba(30,123,255,0.5),rgba(177,75,255,0.5))] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude] [-webkit-mask-composite:xor] p-px" />
-                <span className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-electric/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
-
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-electric/30 bg-electric/10 text-electric-bright">
-                  <s.Icon className="h-7 w-7" />
+                {/* Medalló amb arc */}
+                <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full sm:h-20 sm:w-20">
+                  <Arc
+                    className="absolute inset-0 h-full w-full opacity-80"
+                    stroke={s.accent === 'warm' ? 'url(#arc-warm)' : 'url(#arc-blue)'}
+                    dash="230 110"
+                    width={2}
+                  />
+                  <span
+                    className={`flex h-11 w-11 items-center justify-center rounded-full text-white sm:h-14 sm:w-14 ${
+                      s.accent === 'warm' ? 'bg-warm-wash' : 'bg-blue-wash'
+                    }`}
+                  >
+                    <s.Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                  </span>
                 </span>
-                <h3 className="mt-6 font-display text-xl font-bold text-platinum sm:text-2xl">
-                  {s.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-text-gray">
-                  {s.text}
-                </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {s.chips.map((chip) => (
-                    <li
-                      key={chip}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-silver"
-                    >
-                      {chip}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright">
-                  Descobrir
-                  <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl font-extrabold text-white sm:text-[1.8rem]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-cloud-soft sm:text-base">
+                    {s.text}
+                  </p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {s.chips.map((chip) => (
+                      <li
+                        key={chip}
+                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-cloud-soft"
+                      >
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all duration-300 group-hover:border-sky group-hover:bg-sky group-hover:text-ink">
+                  <IconArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             </Reveal>

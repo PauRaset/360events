@@ -13,17 +13,16 @@ const WORDS = [
 
 export function MarqueeBand() {
   return (
-    <section
-      aria-hidden="true"
-      className="relative border-y border-white/8 bg-base-2/40 py-6 sm:py-8"
-    >
-      <Marquee durationSec={38}>
-        {WORDS.map((w) => (
+    <section aria-hidden="true" className="section-dark relative py-7 sm:py-9">
+      <Marquee durationSec={34}>
+        {WORDS.map((w, i) => (
           <span key={w} className="flex items-center">
-            <span className="px-6 font-display text-2xl font-extrabold uppercase tracking-tight text-platinum/90 sm:px-9 sm:text-4xl">
+            <span className="px-7 font-display text-3xl font-extrabold tracking-tight text-white sm:px-10 sm:text-5xl">
               {w}
             </span>
-            <span className="h-2 w-2 rounded-full bg-gradient-to-br from-electric to-magenta" />
+            <span
+              className={`h-2.5 w-2.5 rounded-full ${i % 2 === 0 ? 'bg-sky' : 'bg-coral'}`}
+            />
           </span>
         ))}
       </Marquee>

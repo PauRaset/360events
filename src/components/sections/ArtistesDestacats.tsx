@@ -21,13 +21,13 @@ export async function ArtistesDestacats() {
   if (artistes.length === 0) return null;
 
   return (
-    <section className="relative py-20 sm:py-28">
+    <section className="section">
       <div className="container-page">
         <SectionHeader
           kicker="Els nostres artistes"
           title={
             <>
-              Talent que fa <span className="text-stage">vibrar</span> la pista
+              Talent que fa <span className="mark-coral">vibrar la pista</span>
             </>
           }
           lead="DJs, orquestres i veus en directe triats un a un. Fes clic i descobreix cadascun."

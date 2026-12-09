@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ContacteForm } from '@/components/ContacteForm';
+import { Equalizer } from '@/components/ui/Equalizer';
 import {
   IconPhone,
   IconInstagram,
@@ -51,13 +52,14 @@ export default function ContactePage({
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-radial-glow" />
         <div className="container-page relative pb-12 pt-36 text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-electric-bright">
+          <span className="inline-flex items-center justify-center gap-2.5 text-sm font-semibold text-blue">
+            <Equalizer bars={4} className="h-4" />
             Contacte
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold sm:text-5xl">
+          </span>
+          <h1 className="mt-4 font-display text-4xl font-extrabold text-ink sm:text-5xl">
             Parlem del teu esdeveniment
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-text-gray">
+          <p className="mx-auto mt-5 max-w-xl text-ink-soft">
             Demana el teu pressupost gratuït i sense compromís. Et responem el
             més ràpid possible.
           </p>
@@ -72,15 +74,15 @@ export default function ContactePage({
             href={c.href}
             target={c.href.startsWith('http') ? '_blank' : undefined}
             rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="panel group flex flex-col gap-3 p-6 transition-all hover:border-electric/40 hover:shadow-glow-soft"
+            className="surface group flex flex-col gap-3 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric-bright">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue">
               <c.Icon className="h-5 w-5" />
             </span>
-            <span className="text-xs uppercase tracking-widest text-text-gray">
+            <span className="text-xs uppercase tracking-widest text-ink-soft">
               {c.label}
             </span>
-            <span className="font-display text-lg font-bold text-platinum">
+            <span className="font-display text-lg font-bold text-ink">
               {c.value}
             </span>
           </a>
@@ -93,7 +95,7 @@ export default function ContactePage({
           href={site.contact.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-3 rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-4 font-semibold text-platinum transition-colors hover:bg-[#25D366]/20"
+          className="flex items-center justify-center gap-3 rounded-2xl border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-4 font-semibold text-ink transition-colors hover:bg-[#25D366]/20"
         >
           <IconWhatsApp className="h-6 w-6 text-[#25D366]" />
           Parla amb nosaltres per WhatsApp
@@ -107,7 +109,7 @@ export default function ContactePage({
             <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
               Escriu-nos
             </h2>
-            <p className="mt-4 text-text-gray">
+            <p className="mt-4 text-ink-soft">
               Omple el formulari i et contactarem amb una proposta a mida.
             </p>
           </div>

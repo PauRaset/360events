@@ -8,9 +8,9 @@ import { IconArrowRight } from '@/components/ui/Icons';
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 const inputCls =
-  'w-full rounded-xl border border-white/15 bg-base/60 px-4 py-3 text-platinum placeholder:text-text-gray transition-colors focus:border-electric focus:outline-none';
-const labelCls = 'mb-1.5 block text-sm font-medium text-silver';
-const errorCls = 'mt-1 text-xs text-red-400';
+  'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft transition-colors focus:border-blue focus:outline-none';
+const labelCls = 'mb-1.5 block text-sm font-medium text-ink-soft';
+const errorCls = 'mt-1 text-xs text-red-500';
 
 export function ReservaForm({
   artistaId,
@@ -70,15 +70,15 @@ export function ReservaForm({
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="panel flex flex-col items-center gap-4 p-10 text-center"
+        className="surface flex flex-col items-center gap-4 p-10 text-center"
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-electric/40 bg-electric/10 text-electric-bright">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full border bg-blue-100 text-blue">
           <IconArrowRight className="h-7 w-7" />
         </span>
-        <h3 className="font-display text-2xl font-bold text-platinum">
+        <h3 className="font-display text-2xl font-bold text-ink">
           Sol·licitud rebuda!
         </h3>
-        <p className="max-w-md text-text-gray">
+        <p className="max-w-md text-ink-soft">
           Hem rebut la teva sol·licitud, et contactarem aviat per donar forma al
           teu esdeveniment. Gràcies per confiar en 360Events! 🎉
         </p>
@@ -87,14 +87,14 @@ export function ReservaForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="panel p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="surface p-6 sm:p-8">
       {artistaId ? (
         <input type="hidden" name="artistaId" value={artistaId} />
       ) : null}
       {servei ? <input type="hidden" name="servei" value={servei} /> : null}
 
       {artistaNom ? (
-        <p className="mb-6 rounded-xl border border-electric/20 bg-electric/10 px-4 py-3 text-sm text-platinum">
+        <p className="mb-6 rounded-xl border border-blue/20 bg-blue-100 px-4 py-3 text-sm text-ink">
           Sol·licitud per a <strong>{artistaNom}</strong>
         </p>
       ) : null}
@@ -230,7 +230,7 @@ export function ReservaForm({
       </div>
 
       {status === 'error' && serverError && (
-        <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <p className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
           Ups! No hem pogut enviar la sol·licitud ({serverError}). Torna-ho a
           provar o truca’ns directament.
         </p>

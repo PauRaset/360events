@@ -93,23 +93,23 @@ export function AvailabilityCalendar({
   }
 
   return (
-    <div className="panel p-5">
+    <div className="surface p-5">
       <div className="mb-4 flex items-center justify-between">
         <button
           type="button"
           onClick={() => move(-1)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-platinum hover:border-electric/50"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/12 bg-white text-ink hover:border-blue"
           aria-label="Mes anterior"
         >
           ‹
         </button>
-        <span className="font-display text-lg font-bold capitalize text-platinum">
+        <span className="font-display text-lg font-bold capitalize text-ink">
           {MESOS[cursor.m]} {cursor.y}
         </span>
         <button
           type="button"
           onClick={() => move(1)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-platinum hover:border-electric/50"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/12 bg-white text-ink hover:border-blue"
           aria-label="Mes següent"
         >
           ›
@@ -118,7 +118,7 @@ export function AvailabilityCalendar({
 
       <div className="grid grid-cols-7 gap-1 text-center">
         {DIES.map((d) => (
-          <div key={d} className="pb-1 text-xs font-medium text-text-gray">
+          <div key={d} className="pb-1 text-xs font-medium text-ink-soft">
             {d}
           </div>
         ))}
@@ -131,11 +131,11 @@ export function AvailabilityCalendar({
             'flex h-10 items-center justify-center rounded-lg text-sm transition-colors';
           let cls: string;
           if (isBlocked) {
-            cls = 'border border-red-400/40 bg-red-400/15 text-red-200';
+            cls = 'border border-red-400/40 bg-red-400/15 text-red-600';
           } else if (isPast) {
-            cls = 'text-text-gray/40';
+            cls = 'text-ink-soft/40';
           } else {
-            cls = 'border border-emerald-400/20 bg-emerald-400/5 text-silver';
+            cls = 'border border-emerald-400/20 bg-emerald-400/5 text-ink-soft';
           }
           const interactive = editable && !isPast;
           return (
@@ -145,7 +145,7 @@ export function AvailabilityCalendar({
               disabled={!interactive || busy === dateStr}
               onClick={() => toggle(dateStr)}
               className={`${base} ${cls} ${
-                interactive ? 'cursor-pointer hover:border-electric/60' : 'cursor-default'
+                interactive ? 'cursor-pointer hover:border-blue' : 'cursor-default'
               } ${busy === dateStr ? 'opacity-50' : ''}`}
               title={isBlocked ? 'Ocupat' : 'Disponible'}
             >
@@ -155,7 +155,7 @@ export function AvailabilityCalendar({
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-text-gray">
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-ink-soft">
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 rounded border border-emerald-400/30 bg-emerald-400/10" />
           Disponible
@@ -167,7 +167,7 @@ export function AvailabilityCalendar({
         {editable && <span>Clica un dia per marcar-lo o alliberar-lo.</span>}
       </div>
 
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
     </div>
   );
 }

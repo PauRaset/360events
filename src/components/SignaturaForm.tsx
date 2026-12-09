@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { IconArrowRight } from '@/components/ui/Icons';
 
 const inputCls =
-  'w-full rounded-xl border border-white/15 bg-base/60 px-4 py-3 text-platinum placeholder:text-text-gray transition-colors focus:border-electric focus:outline-none';
-const labelCls = 'mb-1.5 block text-sm font-medium text-silver';
+  'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink-soft transition-colors focus:border-blue focus:outline-none';
+const labelCls = 'mb-1.5 block text-sm font-medium text-ink-soft';
 
 export function SignaturaForm({ token }: { token: string }) {
   const router = useRouter();
@@ -56,11 +56,11 @@ export function SignaturaForm({ token }: { token: string }) {
   }
 
   return (
-    <form onSubmit={signar} className="panel p-6 sm:p-8">
-      <h2 className="font-display text-xl font-bold text-platinum">
+    <form onSubmit={signar} className="surface p-6 sm:p-8">
+      <h2 className="font-display text-xl font-bold text-ink">
         Acceptar i signar
       </h2>
-      <p className="mt-1 text-sm text-text-gray">
+      <p className="mt-1 text-sm text-ink-soft">
         Signant, acceptes les condicions d’aquest pressupost i queda registrat com
         a contracte.
       </p>
@@ -76,19 +76,19 @@ export function SignaturaForm({ token }: { token: string }) {
         </div>
       </div>
 
-      <label className="mt-4 flex items-start gap-3 text-sm text-silver">
-        <input type="checkbox" checked={accepta} onChange={(e) => setAccepta(e.target.checked)} className="mt-0.5 h-5 w-5 rounded border-white/20 bg-base/60 accent-electric" />
+      <label className="mt-4 flex items-start gap-3 text-sm text-ink-soft">
+        <input type="checkbox" checked={accepta} onChange={(e) => setAccepta(e.target.checked)} className="mt-0.5 h-5 w-5 rounded border-ink/25 bg-white accent-blue" />
         He llegit i accepto les condicions d’aquest contracte de prestació de serveis.
       </label>
 
-      {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
+      {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
 
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="submit" disabled={status !== 'idle'} className="btn-primary disabled:opacity-60">
           {status === 'signing' ? 'Signant…' : 'Acceptar i signar'}
           {status === 'idle' && <IconArrowRight className="h-4 w-4" />}
         </button>
-        <button type="button" onClick={rebutjar} disabled={status !== 'idle'} className="btn-ghost">
+        <button type="button" onClick={rebutjar} disabled={status !== 'idle'} className="btn-outline">
           Rebutjar
         </button>
       </div>

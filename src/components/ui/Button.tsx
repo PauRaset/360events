@@ -2,10 +2,13 @@ import Link from 'next/link';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-type Variant = 'primary' | 'ghost';
+type Variant = 'primary' | 'warm' | 'outline' | 'on-dark' | 'ghost';
 
 const variants: Record<Variant, string> = {
   primary: 'btn-primary',
+  warm: 'btn-warm',
+  outline: 'btn-outline',
+  'on-dark': 'btn-on-dark',
   ghost: 'btn-ghost',
 };
 

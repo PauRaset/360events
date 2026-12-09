@@ -10,30 +10,30 @@ const types = [
     title: 'Casaments',
     text: 'Música i producció per a un dia únic, de la cerimònia a la festa.',
     href: '/casaments',
-    from: '#0A2A66',
-    to: '#1E7BFF',
+    from: '#002B7F',
+    to: '#00B4FF',
   },
   {
     Icon: IconBriefcase,
     title: 'Esdeveniments d’empresa',
     text: 'Sopars, presentacions i festes corporatives amb un acabat professional.',
     href: '/esdeveniments-empresa',
-    from: '#1a1040',
-    to: '#B14BFF',
+    from: '#9A3412',
+    to: '#FF8A3D',
   },
   {
     Icon: IconConfetti,
     title: 'Festes majors',
     text: 'Espectacle i potència per omplir places i envelats arreu de Catalunya.',
     href: '/festes-majors',
-    from: '#06283D',
-    to: '#3D93FF',
+    from: '#0049C4',
+    to: '#1E86F0',
   },
 ];
 
 export function TipusEsdeveniment() {
   return (
-    <section id="esdeveniments" className="relative py-20 sm:py-28">
+    <section id="esdeveniments" className="section">
       <div className="container-page">
         <SectionHeader
           kicker="Per a cada ocasió"
@@ -46,26 +46,26 @@ export function TipusEsdeveniment() {
             <Reveal key={t.title} delay={i * 0.08}>
               <Link
                 href={t.href}
-                className="group relative block h-[22rem] overflow-hidden rounded-[22px] border border-white/10 sm:h-[26rem]"
+                className="group relative block h-[22rem] overflow-hidden rounded-[24px] shadow-lift-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:h-[27rem]"
               >
-                <GradientImage
-                  alt={t.title}
-                  from={t.from}
-                  to={t.to}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-electric/15 via-transparent to-magenta/15 mix-blend-soft-light" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/45 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-7">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-platinum backdrop-blur">
+                <div className="photo photo-scrim absolute inset-0">
+                  <GradientImage
+                    alt={t.title}
+                    from={t.from}
+                    to={t.to}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="transition-transform duration-[1000ms] ease-out group-hover:scale-[1.08]"
+                  />
+                </div>
+                <div className="absolute inset-0 z-10 flex flex-col justify-end p-6 sm:p-7">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur">
                     <t.Icon className="h-6 w-6" />
                   </span>
-                  <h3 className="mt-4 font-display text-xl font-bold text-white sm:text-2xl">
+                  <h3 className="mt-4 font-display text-xl font-extrabold text-white sm:text-2xl">
                     {t.title}
                   </h3>
-                  <p className="mt-2 max-w-[22rem] text-sm text-silver">{t.text}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright">
+                  <p className="mt-2 max-w-[22rem] text-sm text-white/85">{t.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
                     Saber-ne més
                     <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>

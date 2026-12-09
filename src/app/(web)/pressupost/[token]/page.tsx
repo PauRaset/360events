@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-0.5 border-b border-white/5 py-2 sm:flex-row sm:justify-between">
-      <span className="text-sm text-text-gray">{label}</span>
-      <span className="text-sm font-medium text-platinum sm:text-right">{value}</span>
+    <div className="flex flex-col gap-0.5 border-b border-ink/10 py-2 sm:flex-row sm:justify-between">
+      <span className="text-sm text-ink-soft">{label}</span>
+      <span className="text-sm font-medium text-ink sm:text-right">{value}</span>
     </div>
   );
 }
@@ -38,22 +38,20 @@ export default async function PressupostPublicPage({
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 bg-radial-glow" />
       <div className="container-page relative max-w-3xl pb-24 pt-32">
-        <p className="text-sm font-semibold uppercase tracking-widest text-electric-bright">
-          Pressupost · {p.codi}
-        </p>
+        <p className="text-sm font-semibold text-blue">Pressupost · {p.codi}</p>
         <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">
           Contracte de prestació de serveis
         </h1>
 
         {noDisponible ? (
-          <p className="mt-8 rounded-2xl border border-white/10 bg-panel/70 p-6 text-text-gray">
+          <p className="mt-8 surface p-6 text-ink-soft">
             Aquest pressupost no està disponible. Contacta amb nosaltres a{' '}
             {site.contact.email}.
           </p>
         ) : (
           <>
             {/* Document */}
-            <div className="mt-8 panel p-6 sm:p-8">
+            <div className="mt-8 surface p-6 sm:p-8">
               <Row label="Client" value={p.clientNom} />
               <Row label="Correu" value={p.clientEmail} />
               {p.artista && <Row label="Artista / servei" value={p.artista.nom} />}
@@ -65,20 +63,20 @@ export default async function PressupostPublicPage({
               {p.ubicacio && <Row label="Ubicació" value={p.ubicacio} />}
 
               <div className="mt-4">
-                <p className="text-sm text-text-gray">Concepte</p>
-                <p className="mt-1 whitespace-pre-wrap text-platinum">{p.concepte}</p>
+                <p className="text-sm text-ink-soft">Concepte</p>
+                <p className="mt-1 whitespace-pre-wrap text-ink">{p.concepte}</p>
               </div>
 
               {p.condicions && (
                 <div className="mt-4">
-                  <p className="text-sm text-text-gray">Condicions</p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-silver">{p.condicions}</p>
+                  <p className="text-sm text-ink-soft">Condicions</p>
+                  <p className="mt-1 whitespace-pre-wrap text-sm text-ink-soft">{p.condicions}</p>
                 </div>
               )}
 
-              <div className="mt-6 flex items-center justify-between rounded-2xl border border-electric/30 bg-electric/10 p-5">
-                <span className="text-sm uppercase tracking-wide text-text-gray">Import total</span>
-                <span className="font-display text-2xl font-extrabold text-platinum">
+              <div className="mt-6 flex items-center justify-between rounded-2xl bg-blue-100 p-5">
+                <span className="text-sm uppercase tracking-wide text-ink-soft">Import total</span>
+                <span className="font-display text-2xl font-extrabold text-ink">
                   {formatEuros(p.importCentims)}
                 </span>
               </div>
@@ -92,7 +90,7 @@ export default async function PressupostPublicPage({
                   href={`/api/pressupost/${p.token}/pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-block text-sm font-medium text-electric-bright hover:text-platinum"
+                  className="mt-4 inline-block text-sm font-medium text-blue hover:text-ink"
                 >
                   Descarregar en PDF
                 </a>
@@ -100,11 +98,11 @@ export default async function PressupostPublicPage({
             )}
 
             {p.estat === 'SIGNAT' && (
-              <div className="mt-8 panel p-6 sm:p-8 text-center">
-                <h2 className="font-display text-2xl font-bold text-emerald-300">
+              <div className="mt-8 surface p-6 sm:p-8 text-center">
+                <h2 className="font-display text-2xl font-bold text-emerald-600">
                   Contracte signat ✓
                 </h2>
-                <p className="mx-auto mt-3 max-w-md text-text-gray">
+                <p className="mx-auto mt-3 max-w-md text-ink-soft">
                   Gràcies, {p.signatNom}. Hem registrat la teva acceptació el{' '}
                   {p.signatData ? formatData(p.signatData) : ''}. La data queda
                   reservada. T’enviarem els següents passos per correu.
@@ -121,7 +119,7 @@ export default async function PressupostPublicPage({
             )}
 
             {p.estat === 'REBUTJAT' && (
-              <p className="mt-8 rounded-2xl border border-white/10 bg-panel/70 p-6 text-text-gray">
+              <p className="mt-8 surface p-6 text-ink-soft">
                 Has rebutjat aquest pressupost. Si ha estat un error o vols una
                 nova proposta, escriu-nos a {site.contact.email}.
               </p>

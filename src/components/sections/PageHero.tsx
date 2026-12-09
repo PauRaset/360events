@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
+import { Equalizer } from '@/components/ui/Equalizer';
+import { Arc } from '@/components/ui/Arc';
 
 /**
- * Capçalera reutilitzable per a les pàgines internes.
- * Editorial, alineada a l'esquerra, amb llum d'escenari (blau + magenta).
+ * Capçalera reutilitzable per a les pàgines internes. Clara, editorial,
+ * amb llum d'escenari suau i el motiu d'arc 360°.
  */
 export function PageHero({
   eyebrow,
@@ -19,20 +21,32 @@ export function PageHero({
 }) {
   const centered = align === 'center';
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden bg-cloud">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[-10%] top-[-30%] h-[60%] w-[55%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(30,123,255,0.2),transparent_60%)] blur-2xl" />
-        <div className="absolute right-[-10%] top-[-20%] h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(177,75,255,0.16),transparent_60%)] blur-3xl" />
-        <div className="absolute inset-0 bg-grid-faint [background-size:64px_64px] opacity-25" />
+        <div className="absolute left-[-10%] top-[-35%] h-[65%] w-[55%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,98,214,0.1),transparent_62%)]" />
+        <div className="absolute right-[-8%] top-[-25%] h-[55%] w-[45%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,107,53,0.07),transparent_62%)]" />
       </div>
+      <Arc
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-6 hidden h-80 w-80 opacity-30 lg:block"
+        dash="300 160"
+        width={1.5}
+      />
       <div
         className={`container-page relative pb-10 pt-32 sm:pt-40 ${
           centered ? 'text-center' : ''
         }`}
       >
-        <span className={`kicker ${centered ? 'justify-center' : ''}`}>{eyebrow}</span>
+        <span
+          className={`inline-flex items-center gap-2.5 text-sm font-semibold text-blue ${
+            centered ? 'justify-center' : ''
+          }`}
+        >
+          <Equalizer bars={4} className="h-4" />
+          {eyebrow}
+        </span>
         <h1
-          className={`mt-5 font-display text-[clamp(2.4rem,7vw,5rem)] font-extrabold leading-[0.98] text-platinum ${
+          className={`mt-5 font-display text-[clamp(2.5rem,7vw,5rem)] font-extrabold leading-[0.97] text-ink ${
             centered ? 'mx-auto max-w-4xl' : 'max-w-4xl'
           }`}
         >
@@ -40,7 +54,7 @@ export function PageHero({
         </h1>
         {subtitle ? (
           <p
-            className={`mt-6 text-lg leading-relaxed text-text-gray ${
+            className={`mt-6 text-lg leading-relaxed text-ink-soft ${
               centered ? 'mx-auto max-w-2xl' : 'max-w-2xl'
             }`}
           >

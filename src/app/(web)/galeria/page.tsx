@@ -29,7 +29,7 @@ export default async function GaleriaPage() {
         title={
           <>
             Moments que parlen{' '}
-            <span className="heading-gradient">per si sols</span>
+            <span className="text-blue-wash">per si sols</span>
           </>
         }
         subtitle="Una mostra de l’energia que portem a cada esdeveniment."
@@ -37,7 +37,7 @@ export default async function GaleriaPage() {
 
       <section className="container-page py-12">
         {fotos.length === 0 ? (
-          <p className="text-center text-text-gray">
+          <p className="text-center text-ink-soft">
             Aviat ompliarem aquest espai amb fotografies dels nostres
             esdeveniments.
           </p>
@@ -45,7 +45,7 @@ export default async function GaleriaPage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {fotos.map((foto, i) => (
               <Reveal key={foto.id} delay={(i % 3) * 0.06}>
-                <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/10">
+                <div className="relative aspect-square overflow-hidden rounded-2xl shadow-lift-soft">
                   <Image
                     src={foto.url}
                     alt={foto.titol ?? `Imatge de galeria ${i + 1}`}
@@ -54,7 +54,7 @@ export default async function GaleriaPage() {
                     sizes="(max-width: 640px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base/30 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 to-transparent" />
                 </div>
               </Reveal>
             ))}

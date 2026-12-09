@@ -80,7 +80,7 @@ export default function EsdevenimentsEmpresaPage() {
         title={
           <>
             Experiències corporatives{' '}
-            <span className="heading-gradient">memorables</span>
+            <span className="text-blue-wash">memorables</span>
           </>
         }
         subtitle="De la presentació a la festa final, produïm esdeveniments d’empresa amb un acabat professional que transmet la imatge de la teva marca."
@@ -96,7 +96,7 @@ export default function EsdevenimentsEmpresaPage() {
           <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
             Solucions per a cada format
           </h2>
-          <p className="mt-4 text-text-gray">
+          <p className="mt-4 text-ink-soft">
             Ens adaptem als objectius i al to de la teva empresa.
           </p>
         </Reveal>

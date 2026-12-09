@@ -3,22 +3,19 @@
 @tailwind utilities;
 
 :root {
-  /* Fons */
-  --color-base: #05070f;
-  --color-base-2: #080b16;
-  --color-panel: #0c1122;
-  /* Blaus */
-  --color-electric: #1e7bff;
-  --color-electric-bright: #3d93ff;
-  --color-electric-deep: #0a2a66;
-  /* Accent escènic */
-  --color-magenta: #b14bff;
-  --color-magenta-bright: #c96bff;
-  /* Neutres */
-  --color-silver: #c8d2e0;
-  --color-platinum: #e9eef7;
-  --color-white: #ffffff;
-  --color-text-gray: #8590a6;
+  --cloud: #f4f7fb;
+  --cloud-2: #eaf1fa;
+  --ink: #07142e;
+  --ink-2: #0b1d3d;
+  --blue-900: #002b7f;
+  --blue: #0062d6;
+  --blue-500: #1e86f0;
+  --sky: #00b4ff;
+  --coral: #ff6b35;
+  --gold: #ffc24b;
+  --silver: #c9d4e3;
+  --steel: #8fa3be;
+  --ink-soft: #51607a;
 }
 
 @layer base {
@@ -28,11 +25,7 @@
   }
 
   body {
-    @apply bg-base font-body text-silver antialiased;
-    background-image:
-      radial-gradient(circle at 15% -5%, rgba(30, 123, 255, 0.1), transparent 45%),
-      radial-gradient(circle at 92% 2%, rgba(177, 75, 255, 0.1), transparent 42%);
-    background-attachment: fixed;
+    @apply bg-cloud font-body text-ink antialiased;
     overflow-x: hidden;
   }
 
@@ -40,32 +33,21 @@
   h2,
   h3,
   h4 {
-    @apply font-display text-platinum;
+    @apply font-display;
     text-wrap: balance;
     letter-spacing: -0.02em;
+    line-height: 1.02;
   }
 
-  /* Foc de teclat sempre visible i accessible */
   :focus-visible {
-    outline: 2px solid var(--color-electric-bright);
+    outline: 3px solid var(--blue);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 
   ::selection {
-    background: rgba(177, 75, 255, 0.4);
-    color: var(--color-white);
-  }
-
-  /* Gra sutil per a profunditat (fix, no bloqueja interacció) */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background: var(--blue);
+    color: #fff;
   }
 }
 
@@ -82,90 +64,175 @@
     }
   }
 
-  /* Titulars amb degradat d'escenari */
-  .heading-gradient {
-    @apply bg-gradient-to-br from-white via-platinum to-electric-bright bg-clip-text text-transparent;
+  /* ---- Seccions: ritme clar ↔ fosc ---- */
+  .section {
+    @apply relative py-20 sm:py-28;
   }
-  .text-stage {
-    background-image: linear-gradient(100deg, #fff 10%, var(--color-electric-bright) 55%, var(--color-magenta-bright));
+  .section-dark {
+    @apply bg-ink text-cloud;
+    background-image:
+      radial-gradient(120% 90% at 50% -10%, rgba(0, 98, 214, 0.35), transparent 60%),
+      radial-gradient(90% 70% at 88% 0%, rgba(0, 180, 255, 0.16), transparent 55%);
+  }
+  .section-dark h1,
+  .section-dark h2,
+  .section-dark h3,
+  .section-dark h4 {
+    @apply text-white;
+  }
+
+  /* ---- Etiqueta amb marca d'equalitzador (no un eyebrow en majúscules) ---- */
+  .eqlabel {
+    @apply inline-flex items-center gap-2.5 font-body text-sm font-semibold text-blue;
+  }
+  .section-dark .eqlabel {
+    @apply text-sky;
+  }
+
+  /* ---- Tipografia expressiva ---- */
+  .display-xl {
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+  }
+  .display-lg {
+    font-size: clamp(2.1rem, 5.5vw, 3.9rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .text-blue-wash {
+    background-image: linear-gradient(100deg, var(--blue-900), var(--blue) 45%, var(--sky));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-
-  /* Etiqueta d'índex (fina, amb filet — no un eyebrow cridaner) */
-  .kicker {
-    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-electric-bright;
+  .text-warm-wash {
+    background-image: linear-gradient(100deg, var(--coral), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .kicker::before {
-    content: '';
-    height: 1px;
-    width: 2rem;
-    background-image: linear-gradient(to right, var(--color-electric), var(--color-magenta));
+  .ink-hand {
+    @apply font-accent font-bold text-coral;
+    font-size: 1.35em;
+    line-height: 0.8;
   }
 
+  /* ---- Botons ---- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-2;
-    min-height: 48px;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold transition-all duration-300;
+    min-height: 52px;
   }
   .btn-primary {
-    @apply btn relative overflow-hidden text-white shadow-glow;
-    background-image: linear-gradient(100deg, var(--color-electric), #4b86ff 60%, var(--color-magenta));
-    background-size: 160% 100%;
-    background-position: 0% 50%;
+    @apply btn text-white;
+    background-image: linear-gradient(120deg, var(--blue-900), var(--blue) 55%, var(--blue-500));
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+      0 12px 30px -10px rgba(0, 98, 214, 0.6);
   }
   .btn-primary:hover {
-    background-position: 100% 50%;
+    transform: translateY(-2px);
     box-shadow:
-      0 0 40px rgba(30, 123, 255, 0.4),
-      0 0 60px rgba(177, 75, 255, 0.22);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+      0 18px 40px -10px rgba(0, 98, 214, 0.7);
   }
-  .btn-ghost {
-    @apply btn border border-white/15 bg-white/5 text-platinum backdrop-blur transition-colors hover:border-electric/60 hover:bg-white/10;
+  .btn-warm {
+    @apply btn text-white;
+    background-image: linear-gradient(120deg, var(--coral), #ff8a3d 70%, var(--gold));
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+      0 12px 30px -10px rgba(255, 107, 53, 0.6);
+  }
+  .btn-warm:hover {
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    @apply btn border-2 border-ink/15 bg-white text-ink hover:border-blue hover:text-blue;
+  }
+  .btn-on-dark {
+    @apply btn border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/20;
   }
 
-  .panel {
-    @apply rounded-2xl border border-white/10 bg-panel/70 backdrop-blur;
+  /* ---- Superfícies ---- */
+  .surface {
+    @apply rounded-[20px] border border-ink/[0.07] bg-white shadow-lift-soft;
   }
 
-  /* Tractament duotono per a fotografies (cohesió de marca) */
-  .media {
-    @apply relative overflow-hidden;
+  /* ---- Fotografia: vives i protagonistes (sense duotò pesat) ---- */
+  .photo {
+    @apply relative overflow-hidden bg-ink-2;
   }
-  .media > img {
+  .photo > img {
     @apply h-full w-full object-cover;
   }
-  .media-duotone::after {
+  .photo-scrim::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(160deg, rgba(30, 123, 255, 0.25), rgba(177, 75, 255, 0.22) 55%, rgba(5, 7, 15, 0.1));
-    mix-blend-mode: soft-light;
+    background: linear-gradient(to top, rgba(7, 20, 46, 0.9) 0%, rgba(7, 20, 46, 0.2) 45%, transparent 72%);
     pointer-events: none;
   }
-  .media-scrim::before {
+  /* Tint de marca molt subtil només per cohesió, deixant respirar el color */
+  .photo-brand::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(to top, rgba(5, 7, 15, 0.92) 2%, rgba(5, 7, 15, 0.1) 46%, transparent 70%);
+    background: linear-gradient(145deg, rgba(0, 98, 214, 0.1), transparent 55%);
+    mix-blend-mode: multiply;
     pointer-events: none;
   }
 
-  /* Marquesina cinètica amb vores difuminades */
+  /* ---- Anell de crom (device del logotip) ---- */
+  .chrome-ring {
+    background: var(--chrome, linear-gradient(160deg, #fff, #d7e1ee 30%, #9fb3cc 52%, #eaf1fa 70%, #b9c7db));
+    background-image: linear-gradient(160deg, #fff, #d7e1ee 30%, #9fb3cc 52%, #eaf1fa 70%, #b9c7db);
+  }
+
+  /* ---- Marquesina ---- */
   .marquee-mask {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  /* ===== Àlies de compatibilitat (panell intern + migració) ===== */
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-ink-2/70 backdrop-blur;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur transition-colors hover:border-sky/60 hover:bg-white/10;
+  }
+  .kicker {
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold text-blue;
+  }
+  .kicker::before {
+    content: '';
+    height: 2px;
+    width: 1.75rem;
+    border-radius: 2px;
+    background-image: linear-gradient(to right, var(--blue), var(--sky));
+  }
+  .heading-gradient,
+  .text-stage {
+    background-image: linear-gradient(100deg, #fff 10%, #bfe0ff 55%, var(--sky));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
 @layer utilities {
-  .border-stage {
-    border-image: linear-gradient(120deg, var(--color-electric), var(--color-magenta)) 1;
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Ratlla d'accent càlida sota una paraula (dibuixada, humana) */
+  .mark-coral {
+    background-image: linear-gradient(transparent 62%, rgba(255, 107, 53, 0.32) 0);
   }
 }
 
-/* Respecta les preferències de moviment reduït */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

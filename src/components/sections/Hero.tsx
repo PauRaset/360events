@@ -4,7 +4,10 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { GradientImage } from '@/components/ui/GradientImage';
+import { Equalizer } from '@/components/ui/Equalizer';
+import { Arc } from '@/components/ui/Arc';
 import { IconArrowRight } from '@/components/ui/Icons';
+import { cn } from '@/lib/utils';
 
 export type HeroArtista = {
   slug: string;
@@ -14,52 +17,47 @@ export type HeroArtista = {
 };
 
 const PALETTE = [
-  { from: '#0A2A66', to: '#1E7BFF' },
-  { from: '#1a1040', to: '#3D93FF' },
-  { from: '#06283D', to: '#0C1122' },
+  { from: '#002B7F', to: '#00B4FF' },
+  { from: '#0049C4', to: '#1E86F0' },
+  { from: '#0B1D3D', to: '#0062D6' },
 ];
 
-function ArtistTile({
+function Orb({
   a,
   i,
   float,
   className = '',
+  sizeClass,
 }: {
   a: HeroArtista;
   i: number;
   float: boolean;
   className?: string;
+  sizeClass: string;
 }) {
   const pal = PALETTE[i % PALETTE.length];
   return (
     <motion.div
-      className={className}
-      animate={float ? { y: [0, -6, 0] } : undefined}
-      transition={{ duration: 6 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}
+      className={cn('group', className)}
+      animate={float ? { y: [0, i % 2 === 0 ? -12 : -7, 0] } : undefined}
+      transition={{ duration: 6 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
     >
-      <Link
-        href={`/artistes/${a.slug}`}
-        className="group relative block h-full w-full overflow-hidden rounded-[22px] border border-white/10 shadow-glow-lg"
-      >
-        <GradientImage
-          alt={`Foto de ${a.nom}`}
-          src={a.foto ?? undefined}
-          from={pal.from}
-          to={pal.to}
-          sizes="(max-width: 1024px) 80vw, 30vw"
-          className="transition-transform duration-[900ms] group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-base via-base/25 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-electric-bright">
-            {a.categoria}
-          </p>
-          <p className="mt-0.5 font-display text-lg font-bold leading-tight text-white">
-            {a.nom}
-          </p>
+      <Link href={`/artistes/${a.slug}`} className="relative block">
+        <div className={cn('chrome-ring rounded-full p-[4px] shadow-lift', sizeClass)}>
+          <div className="photo photo-brand h-full w-full overflow-hidden rounded-full ring-1 ring-white/50">
+            <GradientImage
+              alt={`Foto de ${a.nom}`}
+              src={a.foto ?? undefined}
+              from={pal.from}
+              to={pal.to}
+              sizes="(max-width: 1024px) 60vw, 26vw"
+              className="transition-transform duration-[1100ms] group-hover:scale-110"
+            />
+          </div>
         </div>
-        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-base/50 text-platinum opacity-0 backdrop-blur transition group-hover:opacity-100">
-          <IconArrowRight className="h-4 w-4" />
+        <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-bold text-ink shadow-lift-soft">
+          <span className="h-1.5 w-1.5 rounded-full bg-coral" />
+          {a.nom}
         </span>
       </Link>
     </motion.div>
@@ -69,117 +67,163 @@ function ArtistTile({
 export function Hero({ artistes }: { artistes: HeroArtista[] }) {
   const reduce = useReducedMotion() ?? false;
   const float = !reduce;
-  const hasDeck = artistes.length >= 1;
   const deck = artistes.slice(0, 3);
+  const hasDeck = deck.length >= 1;
 
   const ease = [0.21, 0.6, 0.35, 1] as const;
   const rise = (delay: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 22 },
+          initial: { opacity: 0, y: 24 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.7, delay, ease },
         };
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Ambient stage light */}
+    <section className="relative overflow-hidden bg-cloud">
+      {/* Llum d'escenari suau */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-base-2 via-base to-base" />
-        <div className="absolute left-1/2 top-[-20%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(30,123,255,0.22),transparent_60%)] blur-2xl" />
-        <div className="absolute right-[-10%] top-[10%] h-[50%] w-[40%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(140,90,255,0.16),transparent_60%)] blur-3xl" />
-        <div className="absolute inset-0 bg-grid-faint [background-size:64px_64px] opacity-30" />
+        <div className="absolute left-1/2 top-[-30%] h-[70%] w-[120%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,98,214,0.12),transparent_62%)]" />
+        <div className="absolute right-[-15%] top-[6%] h-[55%] w-[55%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,107,53,0.08),transparent_60%)]" />
       </div>
 
-      <div className="container-page relative grid min-h-[92svh] items-center gap-12 pb-20 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-32">
-        {/* Left — message */}
+      <div className="container-page relative grid items-center gap-10 pb-16 pt-28 lg:min-h-[94svh] lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:pb-24 lg:pt-32">
+        {/* Missatge */}
         <div className="max-w-xl">
           <motion.span
             {...rise(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-silver backdrop-blur"
+            className="inline-flex items-center gap-2.5 rounded-full border border-ink/[0.08] bg-white px-4 py-2 text-sm font-semibold text-blue shadow-lift-soft"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric-bright opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-electric-bright" />
-            </span>
-            Artistes i producció a Catalunya
+            <Equalizer bars={4} className="h-4" />
+            En directe arreu de Catalunya
           </motion.span>
 
           <motion.h1
             {...rise(0.08)}
-            className="mt-6 font-display text-[clamp(2.6rem,6.4vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-platinum"
+            className="mt-6 font-display text-[clamp(2.9rem,7vw,5.2rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-ink"
           >
-            La teva festa,
+            Que no pari
             <br />
-            una experiència
-            <span className="relative ml-3 inline-block">
-              <span className="heading-gradient">360°</span>
-              <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-electric to-electric-bright" />
+            <span className="relative inline-block">
+              <span className="text-blue-wash">la música.</span>
+              <span
+                className="absolute hidden -rotate-6 select-none font-accent text-[2.6rem] leading-none text-coral sm:block"
+                style={{ right: '-3.4rem', top: '0.1em' }}
+              >
+                360°
+              </span>
             </span>
           </motion.h1>
 
           <motion.p
             {...rise(0.16)}
-            className="mt-6 max-w-lg text-base leading-relaxed text-text-gray sm:text-lg"
+            className="mt-6 max-w-lg text-base leading-relaxed text-ink-soft sm:text-lg"
           >
-            Contractem artistes, produïm espectacles i lloguem equips de so i
-            il·luminació perquè cada casament, festa major o esdeveniment
-            d’empresa sigui inoblidable.
+            Contractem artistes, produïm espectacles i lloguem so i il·luminació
+            perquè cada casament, festa major o esdeveniment d’empresa sigui
+            d’aquells que no s’obliden.
           </motion.p>
 
           <motion.div {...rise(0.24)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/contacte" className="w-full sm:w-auto">
-              Demana pressupost gratuït
+              Demana pressupost
               <IconArrowRight className="h-4 w-4" />
             </Button>
-            <Button href="/artistes" variant="ghost" className="w-full sm:w-auto">
-              Veure artistes
+            <Button href="/artistes" variant="outline" className="w-full sm:w-auto">
+              Descobreix els artistes
             </Button>
           </motion.div>
 
           <motion.dl
             {...rise(0.32)}
-            className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6"
+            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-ink/10 pt-6"
           >
             {[
               ['500+', 'esdeveniments'],
               ['40+', 'artistes'],
               ['100%', 'Catalunya'],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <dt className="font-display text-2xl font-extrabold text-platinum">{n}</dt>
-                <dd className="text-xs uppercase tracking-wide text-text-gray">{l}</dd>
+            ].map(([n, l], idx) => (
+              <div key={l} className="flex items-center gap-7">
+                <div>
+                  <dt className="font-display text-2xl font-extrabold text-ink">{n}</dt>
+                  <dd className="text-sm text-ink-soft">{l}</dd>
+                </div>
+                {idx < 2 && <span className="h-9 w-px bg-ink/10" />}
               </div>
             ))}
           </motion.dl>
         </div>
 
-        {/* Right — artists */}
+        {/* Constel·lació d'artistes */}
         {hasDeck && (
           <>
-            {/* Desktop: clean two-column composition (tall + stacked) */}
+            {/* Escriptori */}
             <motion.div
-              {...(reduce ? {} : { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.8, delay: 0.2, ease } })}
-              className="relative hidden h-[560px] grid-cols-2 grid-rows-2 gap-4 lg:grid"
+              {...(reduce
+                ? {}
+                : {
+                    initial: { opacity: 0, scale: 0.94 },
+                    animate: { opacity: 1, scale: 1 },
+                    transition: { duration: 0.9, delay: 0.2, ease },
+                  })}
+              className="relative hidden h-[560px] lg:block"
             >
+              <Arc
+                className="absolute left-1/2 top-1/2 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2 opacity-70"
+                spin={!reduce}
+                dash="420 150"
+                width={1.5}
+              />
+              <Arc
+                className="absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 opacity-40"
+                stroke="url(#arc-warm)"
+                dash="120 320"
+                width={2}
+              />
               {deck[0] && (
-                <ArtistTile a={deck[0]} i={0} float={float} className="row-span-2 h-full w-full" />
+                <Orb
+                  a={deck[0]}
+                  i={0}
+                  float={float}
+                  sizeClass="h-72 w-72"
+                  className="absolute right-6 top-6"
+                />
               )}
               {deck[1] && (
-                <ArtistTile a={deck[1]} i={1} float={float} className="h-full w-full" />
+                <Orb
+                  a={deck[1]}
+                  i={1}
+                  float={float}
+                  sizeClass="h-48 w-48"
+                  className="absolute bottom-4 left-0"
+                />
               )}
               {deck[2] && (
-                <ArtistTile a={deck[2]} i={2} float={float} className="h-full w-full" />
+                <Orb
+                  a={deck[2]}
+                  i={2}
+                  float={float}
+                  sizeClass="h-40 w-40"
+                  className="absolute bottom-20 right-2"
+                />
               )}
+              <span className="absolute left-16 top-10 flex h-14 w-14 items-center justify-center rounded-full bg-blue text-white shadow-glow">
+                <Equalizer bars={4} className="h-5" barClassName="bg-white" />
+              </span>
             </motion.div>
 
-            {/* Mobile/tablet: swipeable carousel */}
+            {/* Mòbil/tauleta: fila circular lliscant */}
             <div className="lg:hidden">
-              <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="-mx-5 flex snap-x snap-mandatory items-end gap-6 overflow-x-auto px-5 pb-6 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {deck.map((a, i) => (
-                  <div key={a.slug} className="aspect-[3/4] w-[72%] shrink-0 snap-start sm:w-[48%]">
-                    <ArtistTile a={a} i={i} float={false} className="h-full w-full" />
+                  <div key={a.slug} className="shrink-0 snap-center pb-3">
+                    <Orb
+                      a={a}
+                      i={i}
+                      float={false}
+                      sizeClass={i === 0 ? 'h-52 w-52' : 'h-40 w-40'}
+                    />
                   </div>
                 ))}
               </div>

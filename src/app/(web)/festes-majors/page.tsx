@@ -80,7 +80,7 @@ export default function FestesMajorsPage() {
         title={
           <>
             Fem vibrar la teva{' '}
-            <span className="heading-gradient">festa major</span>
+            <span className="text-blue-wash">festa major</span>
           </>
         }
         subtitle="Orquestres, DJs i una producció de so i llums a l’altura. Portem l’espectacle a places, envelats i carrers d’arreu de Catalunya."
@@ -96,7 +96,7 @@ export default function FestesMajorsPage() {
           <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
             Tot el que necessita la teva comissió
           </h2>
-          <p className="mt-4 text-text-gray">
+          <p className="mt-4 text-ink-soft">
             D’artistes a producció tècnica, t’ho posem fàcil.
           </p>
         </Reveal>

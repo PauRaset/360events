@@ -95,7 +95,7 @@ export default async function LloguerEquipsPage() {
         title={
           <>
             So i il·luminació{' '}
-            <span className="heading-gradient">professional</span> per al teu
+            <span className="text-blue-wash">professional</span> per al teu
             esdeveniment
           </>
         }
@@ -109,7 +109,7 @@ export default async function LloguerEquipsPage() {
 
       {grups.length === 0 ? (
         <section className="container-page py-12">
-          <p className="text-center text-text-gray">
+          <p className="text-center text-ink-soft">
             Aviat publicarem aquí el nostre catàleg d’equips. Mentrestant,
             demana’ns pressupost i t’ho expliquem tot.
           </p>
@@ -121,15 +121,15 @@ export default async function LloguerEquipsPage() {
             return (
               <section key={grup.categoria}>
                 <Reveal className="mb-6 flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric-bright">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue">
                     <Icon className="h-6 w-6" />
                   </span>
                   <div>
-                    <h2 className="font-display text-2xl font-bold text-platinum">
+                    <h2 className="font-display text-2xl font-bold text-ink">
                       {grup.categoria}
                     </h2>
                     {grup.meta?.text && (
-                      <p className="mt-1 max-w-2xl text-sm text-text-gray">
+                      <p className="mt-1 max-w-2xl text-sm text-ink-soft">
                         {grup.meta.text}
                       </p>
                     )}
@@ -139,22 +139,22 @@ export default async function LloguerEquipsPage() {
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {grup.items.map((equip, i) => (
                     <Reveal key={equip.id} delay={(i % 3) * 0.08}>
-                      <div className="panel group h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-glow-soft">
+                      <div className="surface group h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                         <div className="relative aspect-[4/3] overflow-hidden">
                           <GradientImage
                             alt={equip.nom}
                             src={equip.fotos[0]}
-                            from="#0A2A66"
-                            to="#0C1122"
+                            from="#002B7F"
+                            to="#0B1D3D"
                             className="transition-transform duration-700 group-hover:scale-105"
                           />
                         </div>
                         <div className="p-5">
-                          <h3 className="font-display text-lg font-bold text-platinum">
+                          <h3 className="font-display text-lg font-bold text-ink">
                             {equip.nom}
                           </h3>
                           {equip.descripcio && (
-                            <p className="mt-2 text-sm leading-relaxed text-text-gray">
+                            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                               {equip.descripcio}
                             </p>
                           )}

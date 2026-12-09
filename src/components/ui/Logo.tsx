@@ -1,26 +1,33 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import logo from '../../../public/logo-360events.png';
 
 /**
- * Logo "360 EVENTS" — el "360" viu dins d'un cercle amb glow.
+ * Logotip real de 360 Events (emblema circular amb equalitzador).
  */
-export function Logo({ className }: { className?: string }) {
+export function Logo({
+  className,
+  size = 48,
+}: {
+  className?: string;
+  size?: number;
+}) {
   return (
     <Link
       href="/"
       aria-label="360 Events · inici"
-      className={cn('group flex items-center gap-2.5', className)}
+      className={cn('group inline-flex items-center', className)}
     >
-      <span className="relative flex h-10 w-10 items-center justify-center">
-        <span className="absolute inset-0 rounded-full border border-electric/60 shadow-glow transition-all duration-500 group-hover:shadow-glow-lg" />
-        <span className="absolute inset-0 rounded-full bg-electric/10 blur-sm transition group-hover:bg-electric/20" />
-        <span className="relative font-display text-[13px] font-extrabold leading-none text-platinum">
-          360
-        </span>
-      </span>
-      <span className="font-display text-lg font-extrabold tracking-tight text-platinum">
-        EVENTS
-      </span>
+      <Image
+        src={logo}
+        alt="360 Events"
+        width={size}
+        height={size}
+        priority
+        className="h-auto w-auto drop-shadow-[0_2px_8px_rgba(7,20,46,0.18)] transition-transform duration-500 group-hover:scale-105"
+        style={{ height: size, width: 'auto' }}
+      />
     </Link>
   );
 }

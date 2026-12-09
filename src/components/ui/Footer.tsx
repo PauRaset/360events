@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from './Logo';
+import { Equalizer } from './Equalizer';
 import {
   IconInstagram,
   IconFacebook,
@@ -17,120 +18,115 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-base-2/60">
-      {/* Línia d'accent d'escenari */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/50 to-transparent" />
-      {/* Marca d'aigua */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 left-1/2 w-full -translate-x-1/2 select-none text-center font-display text-[20vw] font-extrabold leading-none text-white/[0.025]"
-      >
-        360°
-      </div>
-      <div className="container-page relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-        {/* Marca */}
-        <div>
-          <Logo />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-text-gray">
-            Contractació d’artistes, producció d’esdeveniments i lloguer d’equips
-            de so i il·luminació arreu de {site.area}. Viu una experiència 360°.
-          </p>
-          <div className="mt-6 flex gap-3">
-            {socials.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-silver transition-all hover:border-magenta/60 hover:text-platinum hover:shadow-glow-magenta"
-              >
-                <Icon className="h-5 w-5" />
-              </a>
-            ))}
+    <footer className="section-dark relative overflow-hidden">
+      <div className="container-page relative pt-16">
+        {/* Tancament expressiu */}
+        <div className="flex flex-col gap-6 border-b border-white/10 pb-12 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="flex items-center gap-3 text-sky">
+              <Equalizer bars={5} className="h-5" />
+              <span className="font-accent text-2xl text-coral-soft">fem que soni</span>
+            </span>
+            <p className="mt-3 max-w-md font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold leading-[1.02] text-white">
+              Posem música, llum i energia al teu esdeveniment.
+            </p>
           </div>
+          <Link
+            href="/contacte"
+            className="btn-warm h-14 px-7 text-base"
+          >
+            Comencem?
+          </Link>
         </div>
 
-        {/* Serveis */}
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-platinum">
-            Serveis
-          </h3>
-          <ul className="mt-5 space-y-3">
-            {footerServices.map((s) => (
-              <li key={s.href}>
-                <Link
-                  href={s.href}
-                  className="text-sm text-text-gray transition-colors hover:text-platinum"
+        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.1fr]">
+          <div>
+            <Logo size={56} />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-cloud-soft">
+              Contractació d’artistes, producció d’esdeveniments i lloguer d’equips
+              de so i il·luminació arreu de {site.area}. Viu una experiència 360°.
+            </p>
+            <div className="mt-6 flex gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-cloud-soft transition-all hover:-translate-y-0.5 hover:border-coral/60 hover:text-white hover:shadow-glow-coral"
                 >
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          </div>
 
-        {/* Empresa */}
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-platinum">
-            Empresa
-          </h3>
-          <ul className="mt-5 space-y-3">
-            {footerCompany.map((s) => (
-              <li key={s.href}>
-                <Link
-                  href={s.href}
-                  className="text-sm text-text-gray transition-colors hover:text-platinum"
+          <nav aria-label="Serveis">
+            <h3 className="font-display text-base font-bold text-white">Serveis</h3>
+            <ul className="mt-5 space-y-3">
+              {footerServices.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="text-sm text-cloud-soft transition-colors hover:text-white"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Empresa">
+            <h3 className="font-display text-base font-bold text-white">Empresa</h3>
+            <ul className="mt-5 space-y-3">
+              {footerCompany.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="text-sm text-cloud-soft transition-colors hover:text-white"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h3 className="font-display text-base font-bold text-white">Contacte</h3>
+            <ul className="mt-5 space-y-3 text-sm text-cloud-soft">
+              <li>
+                <a href={site.contact.phoneHref} className="transition-colors hover:text-white">
+                  {site.contact.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.contact.email}`} className="transition-colors hover:text-white">
+                  {site.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
                 >
-                  {s.label}
-                </Link>
+                  {site.social.instagramHandle}
+                </a>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Contacte */}
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-platinum">
-            Contacte
-          </h3>
-          <ul className="mt-5 space-y-3 text-sm text-text-gray">
-            <li>
-              <a
-                href={site.contact.phoneHref}
-                className="transition-colors hover:text-platinum"
-              >
-                {site.contact.phone}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${site.contact.email}`}
-                className="transition-colors hover:text-platinum"
-              >
-                {site.contact.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-platinum"
-              >
-                {site.social.instagramHandle}
-              </a>
-            </li>
-            <li>{site.area}</li>
-          </ul>
+              <li>{site.area}</li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-text-gray sm:flex-row">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-cloud-soft/70 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.legalName}. Tots els drets
-            reservats.
+            © {new Date().getFullYear()} {site.legalName}. Tots els drets reservats.
           </p>
           <p>Espectacle · Música · Llums · Experiència 360°</p>
         </div>

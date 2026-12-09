@@ -28,7 +28,7 @@ export default async function ArtistesPage() {
         eyebrow="Artistes"
         title={
           <>
-            El millor talent per <span className="text-stage">fer vibrar</span>{' '}
+            El millor talent per <span className="text-blue-wash">fer vibrar</span>{' '}
             la teva festa
           </>
         }
@@ -37,7 +37,7 @@ export default async function ArtistesPage() {
 
       <section className="container-page pb-24">
         {artistes.length === 0 ? (
-          <p className="mt-10 text-center text-text-gray">
+          <p className="mt-10 text-center text-ink-soft">
             Aviat publicarem aquí el nostre catàleg d’artistes.
           </p>
         ) : (
