@@ -1,26 +1,27 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/ui/Reveal';
-import { IconMic, IconSpeaker, IconSparkles } from '@/components/ui/Icons';
+import { SectionHeader } from '@/components/ui/SectionHeader';
+import { IconMic, IconSpeaker, IconSparkles, IconArrowRight } from '@/components/ui/Icons';
 
 const services = [
   {
     Icon: IconMic,
     title: 'Contractació artística',
-    text: 'DJs, grups, solistes i espectacles seleccionats per a cada moment.',
+    text: 'DJs, grups, solistes i espectacles seleccionats per a cada moment de la festa.',
     href: '/artistes',
     chips: ['DJs', 'Música en directe', 'Tributs', 'Animació'],
   },
   {
     Icon: IconSpeaker,
     title: 'Lloguer d’equips',
-    text: 'So i il·luminació professional per a esdeveniments petits i mitjans.',
+    text: 'So i il·luminació professional, muntatge inclòs, per a esdeveniments petits i mitjans.',
     href: '/lloguer-equips',
     chips: ['So', 'Il·luminació', 'Escenaris', 'DJ booth'],
   },
   {
     Icon: IconSparkles,
-    title: 'Producció',
-    text: 'Coordinació tècnica i creativa de principi a fi del teu esdeveniment.',
+    title: 'Producció integral',
+    text: 'Coordinació tècnica i creativa de principi a fi perquè tot surti rodó.',
     href: '/contacte',
     chips: ['Tècnics', 'Muntatge', 'Coordinació', 'Logística'],
   },
@@ -28,29 +29,34 @@ const services = [
 
 export function Serveis() {
   return (
-    <section id="serveis" className="relative py-24 sm:py-32">
+    <section id="serveis" className="relative py-20 sm:py-28">
       <div className="container-page">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-electric-bright">
-            Serveis
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">
-            Solucions 360° per al teu esdeveniment
-          </h2>
-        </Reveal>
+        <SectionHeader
+          kicker="Què fem"
+          title={
+            <>
+              Solucions <span className="text-stage">360°</span> per al teu
+              esdeveniment
+            </>
+          }
+          lead="Un sol equip per a la part artística, la tècnica i la producció. Tria per on comences."
+        />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:gap-6 md:grid-cols-3">
           {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.1}>
+            <Reveal key={s.title} delay={i * 0.08}>
               <Link
                 href={s.href}
-                className="panel group relative block h-full overflow-hidden p-8 transition-all duration-300 hover:-translate-y-1 hover:border-electric/50 hover:shadow-glow-lg"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white/10 bg-panel/60 p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-transparent sm:p-8"
               >
-                <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-electric/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+                {/* Vora degradada al hover */}
+                <span className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:linear-gradient(130deg,rgba(30,123,255,0.5),rgba(177,75,255,0.5))] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude] [-webkit-mask-composite:xor] p-px" />
+                <span className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-electric/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-electric/30 bg-electric/10 text-electric-bright">
                   <s.Icon className="h-7 w-7" />
                 </span>
-                <h3 className="mt-6 font-display text-xl font-bold text-platinum">
+                <h3 className="mt-6 font-display text-xl font-bold text-platinum sm:text-2xl">
                   {s.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-text-gray">
@@ -66,6 +72,10 @@ export function Serveis() {
                     </li>
                   ))}
                 </ul>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-bright">
+                  Descobrir
+                  <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
               </Link>
             </Reveal>
           ))}

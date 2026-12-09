@@ -5,8 +5,8 @@ import { IconArrowRight } from './Icons';
 /** Paleta de degradats per als placeholders, segons l'índex. */
 const palettes = [
   { from: '#0A2A66', to: '#1E7BFF' },
-  { from: '#080B16', to: '#3D93FF' },
-  { from: '#0A2A66', to: '#0C1122' },
+  { from: '#1a1040', to: '#B14BFF' },
+  { from: '#06283D', to: '#0C1122' },
   { from: '#0C1122', to: '#3D93FF' },
 ];
 
@@ -16,36 +16,46 @@ export function ArtistCard({
   tag,
   index = 0,
   foto,
+  priority = false,
 }: {
   slug: string;
   nom: string;
   tag: string;
   index?: number;
   foto?: string;
+  priority?: boolean;
 }) {
   const palette = palettes[index % palettes.length];
 
   return (
     <Link
       href={`/artistes/${slug}`}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/10"
+      className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] border border-white/10 transition-colors duration-300 hover:border-electric/40"
     >
       <GradientImage
         alt={`Foto de ${nom}`}
         src={foto}
         from={palette.from}
         to={palette.to}
-        className="transition-transform duration-700 group-hover:scale-110"
+        priority={priority}
+        className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-base via-base/30 to-transparent" />
-      <div className="absolute inset-0 ring-0 ring-electric/0 transition-all duration-300 group-hover:shadow-glow-lg group-hover:ring-1 group-hover:ring-electric/40" />
-      <div className="absolute bottom-0 left-0 w-full p-6">
-        <p className="text-xs uppercase tracking-widest text-electric-bright">
-          {tag}
-        </p>
-        <h3 className="mt-1 font-display text-xl font-bold text-white">{nom}</h3>
-        <span className="mt-3 inline-flex translate-y-2 items-center gap-1.5 text-sm font-medium text-silver opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          Veure perfil <IconArrowRight className="h-4 w-4" />
+      {/* Tractament duotono de marca + scrim inferior per a llegibilitat */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-electric/15 via-transparent to-magenta/15 mix-blend-soft-light" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 shadow-[0_0_60px_rgba(30,123,255,0.35)] transition-opacity duration-500 group-hover:opacity-100" />
+
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-electric-bright">
+            {tag}
+          </p>
+          <h3 className="mt-1 font-display text-xl font-bold leading-tight text-white sm:text-2xl">
+            {nom}
+          </h3>
+        </div>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-platinum backdrop-blur transition-all duration-300 group-hover:border-electric group-hover:bg-electric group-hover:text-white">
+          <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
     </Link>

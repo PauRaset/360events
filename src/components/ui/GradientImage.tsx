@@ -17,6 +17,7 @@ export function GradientImage({
   to = '#05070F',
   className,
   sizes = '(max-width: 768px) 100vw, 33vw',
+  priority = false,
 }: {
   alt: string;
   /** Imatge real opcional; si no es passa, es mostra el degradat placeholder. */
@@ -25,6 +26,7 @@ export function GradientImage({
   to?: string;
   className?: string;
   sizes?: string;
+  priority?: boolean;
 }) {
   const source = src && src.length > 0 ? src : gradientDataUri(from, to);
   return (
@@ -34,6 +36,7 @@ export function GradientImage({
       fill
       sizes={sizes}
       unoptimized
+      priority={priority}
       className={cn('object-cover', className)}
     />
   );

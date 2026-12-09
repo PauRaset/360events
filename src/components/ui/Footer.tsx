@@ -17,8 +17,17 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-base-2/60">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-base-2/60">
+      {/* Línia d'accent d'escenari */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/50 to-transparent" />
+      {/* Marca d'aigua */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-10 left-1/2 w-full -translate-x-1/2 select-none text-center font-display text-[20vw] font-extrabold leading-none text-white/[0.025]"
+      >
+        360°
+      </div>
+      <div className="container-page relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         {/* Marca */}
         <div>
           <Logo />
@@ -34,7 +43,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-silver transition-all hover:border-electric/60 hover:text-platinum hover:shadow-glow"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-silver transition-all hover:border-magenta/60 hover:text-platinum hover:shadow-glow-magenta"
               >
                 <Icon className="h-5 w-5" />
               </a>

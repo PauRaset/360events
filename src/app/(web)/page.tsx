@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import { Hero, type HeroArtista } from '@/components/sections/Hero';
+import { MarqueeBand } from '@/components/sections/MarqueeBand';
 import { QuiSom } from '@/components/sections/QuiSom';
 import { Serveis } from '@/components/sections/Serveis';
 import { ArtistesDestacats } from '@/components/sections/ArtistesDestacats';
@@ -51,6 +52,7 @@ export default async function HomePage() {
         }}
       />
       <Hero artistes={artistes} />
+      <MarqueeBand />
       <QuiSom />
       <Serveis />
       <ArtistesDestacats />

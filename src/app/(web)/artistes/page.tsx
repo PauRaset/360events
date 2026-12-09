@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import { ArtistCard } from '@/components/ui/ArtistCard';
+import { PageHero } from '@/components/sections/PageHero';
 import { Reveal } from '@/components/ui/Reveal';
 
 // Sempre dades fresques de la BD (sense generació estàtica en build).
@@ -22,41 +23,40 @@ export default async function ArtistesPage() {
   });
 
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-radial-glow" />
-      <div className="container-page relative pb-24 pt-36">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-electric-bright">
-            Artistes
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold sm:text-5xl">
-            El millor talent per al teu esdeveniment
-          </h1>
-          <p className="mt-4 text-text-gray">
-            DJs, grups i espectacles seleccionats per fer vibrar cada moment.
-          </p>
-        </Reveal>
+    <>
+      <PageHero
+        eyebrow="Artistes"
+        title={
+          <>
+            El millor talent per <span className="text-stage">fer vibrar</span>{' '}
+            la teva festa
+          </>
+        }
+        subtitle="DJs, orquestres i veus en directe seleccionats un a un. Consulta la disponibilitat i demana pressupost en un clic."
+      />
 
+      <section className="container-page pb-24">
         {artistes.length === 0 ? (
-          <p className="mt-16 text-center text-text-gray">
+          <p className="mt-10 text-center text-text-gray">
             Aviat publicarem aquí el nostre catàleg d’artistes.
           </p>
         ) : (
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
             {artistes.map((a, i) => (
-              <Reveal key={a.id} delay={(i % 3) * 0.08}>
+              <Reveal key={a.id} delay={(i % 3) * 0.07}>
                 <ArtistCard
                   slug={a.slug}
                   nom={a.nom}
                   tag={a.categoria}
                   index={i}
                   foto={a.fotos[0]}
+                  priority={i < 3}
                 />
               </Reveal>
             ))}
           </div>
         )}
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

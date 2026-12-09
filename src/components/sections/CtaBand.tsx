@@ -14,21 +14,29 @@ export function CtaBand({
   href: string;
 }) {
   return (
-    <section className="container-page py-20">
+    <section className="container-page py-16 sm:py-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-electric/20 bg-gradient-to-br from-electric-deep/40 via-panel to-base p-8 text-center sm:p-14">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-electric/20 blur-3xl" />
-          <div className="relative">
-            <h2 className="font-display text-2xl font-extrabold sm:text-4xl">
-              {title}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-text-gray">{text}</p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button href={href}>
+        <div className="relative overflow-hidden rounded-[28px] border border-white/12 bg-base-2 p-8 sm:p-14">
+          {/* Llum d'escenari */}
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-electric/25 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-magenta/20 blur-3xl" />
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-[clamp(1.8rem,4.5vw,3rem)] font-extrabold leading-[1.03] text-platinum">
+                {title}
+              </h2>
+              <p className="mt-4 max-w-xl text-text-gray">{text}</p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <Button href={href} className="w-full sm:w-auto">
                 Demana pressupost
                 <IconArrowRight className="h-4 w-4" />
               </Button>
-              <Button href={site.contact.phoneHref} variant="ghost">
+              <Button
+                href={site.contact.phoneHref}
+                variant="ghost"
+                className="w-full sm:w-auto"
+              >
                 <IconPhone className="h-4 w-4" />
                 {site.contact.phone}
               </Button>
