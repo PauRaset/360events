@@ -50,6 +50,8 @@ export default async function EditarArtistaPage({
     videos: artista.videos,
     destacat: artista.destacat,
     actiu: artista.actiu,
+    mostrarEvents: artista.mostrarEvents,
+    mostrarWedding: artista.mostrarWedding,
   };
 
   return (

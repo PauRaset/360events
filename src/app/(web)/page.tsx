@@ -24,13 +24,13 @@ export function generateMetadata(): Metadata {
 export default async function HomePage() {
   // Artistes per al hero: destacats i actius; si no n'hi ha, els actius.
   let heroArtistes = await prisma.artista.findMany({
-    where: { actiu: true, destacat: true },
+    where: { actiu: true, destacat: true, mostrarEvents: true },
     orderBy: { nom: 'asc' },
     take: 3,
   });
   if (heroArtistes.length === 0) {
     heroArtistes = await prisma.artista.findMany({
-      where: { actiu: true },
+      where: { actiu: true, mostrarEvents: true },
       orderBy: { createdAt: 'desc' },
       take: 3,
     });

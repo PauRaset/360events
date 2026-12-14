@@ -41,6 +41,8 @@ export async function POST(request: Request) {
         videos: d.videos,
         destacat: d.destacat,
         actiu: d.actiu,
+        mostrarEvents: d.mostrarEvents,
+        mostrarWedding: d.mostrarWedding,
       },
     });
     return NextResponse.json({ ok: true, id: artista.id }, { status: 201 });

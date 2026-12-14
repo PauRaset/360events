@@ -136,6 +136,9 @@ export const artistaSchema = z.object({
   videos: z.array(z.string().url('URL de vídeo no vàlida')).default([]),
   destacat: z.boolean().default(false),
   actiu: z.boolean().default(true),
+  // Visibilitat per web: 360events.cat i 360wedding.cat
+  mostrarEvents: z.boolean().default(true),
+  mostrarWedding: z.boolean().default(false),
 });
 
 export type ArtistaInput = z.infer<typeof artistaSchema>;

@@ -6,13 +6,13 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 export async function ArtistesDestacats() {
   // Artistes destacats i actius; si no n'hi ha cap de destacat, mostrem els actius.
   let artistes = await prisma.artista.findMany({
-    where: { actiu: true, destacat: true },
+    where: { actiu: true, destacat: true, mostrarEvents: true },
     orderBy: { nom: 'asc' },
     take: 6,
   });
   if (artistes.length === 0) {
     artistes = await prisma.artista.findMany({
-      where: { actiu: true },
+      where: { actiu: true, mostrarEvents: true },
       orderBy: { createdAt: 'desc' },
       take: 6,
     });

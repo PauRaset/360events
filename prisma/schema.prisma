@@ -21,6 +21,8 @@ model Artista {
   videos      String[]
   destacat    Boolean  @default(false)
   actiu       Boolean  @default(true)
+  mostrarEvents  Boolean @default(true)
+  mostrarWedding Boolean @default(false)
   createdAt   DateTime @default(now())
 
   reserves        Reserva[]

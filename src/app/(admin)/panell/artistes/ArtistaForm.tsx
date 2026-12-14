@@ -23,6 +23,8 @@ export type ArtistaFormData = {
   videos: string[];
   destacat: boolean;
   actiu: boolean;
+  mostrarEvents: boolean;
+  mostrarWedding: boolean;
 };
 
 const empty: ArtistaFormData = {
@@ -35,6 +37,8 @@ const empty: ArtistaFormData = {
   videos: [],
   destacat: false,
   actiu: true,
+  mostrarEvents: true,
+  mostrarWedding: false,
 };
 
 export function ArtistaForm({
@@ -266,8 +270,42 @@ export function ArtistaForm({
             className="h-5 w-5 rounded border-white/20 bg-base/60 accent-electric"
           />
           <label htmlFor="actiu" className="text-sm text-silver">
-            Actiu (visible al web)
+            Actiu (perfil publicat)
           </label>
+        </div>
+
+        {/* Visibilitat per web */}
+        <div className="sm:col-span-2 rounded-xl border border-white/10 bg-base/40 p-4">
+          <span className={labelCls}>On apareix aquest artista</span>
+          <p className="mb-3 text-xs text-text-gray">
+            Tria a quines webs es mostra. Ha d’estar «Actiu» perquè es publiqui.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center gap-3">
+              <input
+                id="mostrarEvents"
+                type="checkbox"
+                checked={data.mostrarEvents}
+                onChange={(e) => set('mostrarEvents', e.target.checked)}
+                className="h-5 w-5 rounded border-white/20 bg-base/60 accent-electric"
+              />
+              <label htmlFor="mostrarEvents" className="text-sm text-silver">
+                360events.cat
+              </label>
+            </div>
+            <div className="flex items-center gap-3">
+              <input
+                id="mostrarWedding"
+                type="checkbox"
+                checked={data.mostrarWedding}
+                onChange={(e) => set('mostrarWedding', e.target.checked)}
+                className="h-5 w-5 rounded border-white/20 bg-base/60 accent-electric"
+              />
+              <label htmlFor="mostrarWedding" className="text-sm text-silver">
+                360wedding.cat
+              </label>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
 
 export default async function ArtistesPage() {
   const artistes = await prisma.artista.findMany({
-    where: { actiu: true },
+    where: { actiu: true, mostrarEvents: true },
     orderBy: [{ destacat: 'desc' }, { nom: 'asc' }],
   });
 
