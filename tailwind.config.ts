@@ -44,11 +44,25 @@ const config: Config = {
         'magenta-bright': '#FF8A5C',
         platinum: '#F4F7FB',
         'text-gray': '#8FA3BE',
+        // --- 360 WEDDING · paleta elegant (ivori + or champany + grafit) ---
+        ivory: '#FAF6EF',
+        'ivory-2': '#F3ECE0',
+        'ivory-3': '#EDE3D3',
+        champagne: '#C4A368',
+        'champagne-deep': '#A07E3C',
+        'champagne-soft': '#E4D3AC',
+        graphite: '#2C2A26',
+        'graphite-soft': '#6B6459',
+        'graphite-mute': '#9A9287',
+        sage: '#8C9A83',
+        'sage-soft': '#DBE2D4',
+        linen: '#E7DCC9',
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
         accent: ['var(--font-accent)', 'cursive'],
+        serif: ['var(--font-serif)', 'Cormorant Garamond', 'Georgia', 'serif'],
       },
       boxShadow: {
         glow: '0 10px 40px -8px rgba(0, 98, 214, 0.45)',
@@ -60,8 +74,15 @@ const config: Config = {
         'glow-lg': '0 0 60px rgba(0, 98, 214, 0.35)',
         'glow-soft': '0 0 40px rgba(30, 134, 240, 0.18)',
         'glow-magenta': '0 0 50px rgba(255, 107, 53, 0.28)',
+        // 360 wedding · ombres suaus i elegants
+        veil: '0 30px 70px -40px rgba(44, 42, 38, 0.35)',
+        'veil-soft': '0 18px 50px -28px rgba(44, 42, 38, 0.22)',
       },
       backgroundImage: {
+        'champagne-wash':
+          'linear-gradient(120deg, #A07E3C 0%, #C4A368 45%, #E4D3AC 100%)',
+        'ivory-veil':
+          'radial-gradient(130% 90% at 50% -10%, rgba(196,163,104,0.10), transparent 60%)',
         'blue-wash':
           'linear-gradient(115deg, #002B7F 0%, #0062D6 45%, #00B4FF 100%)',
         'warm-wash':
