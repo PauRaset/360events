@@ -18,6 +18,7 @@ export default auth((req) => {
   const { nextUrl } = req;
   const host = req.headers.get('host') ?? '';
   const isWedding =
+    process.env.FORCE_WEDDING_BUILD === 'true' ||
     process.env.FORCE_WEDDING === 'true' ||
     host.includes('360wedding') ||
     host.startsWith('wedding.localhost');
