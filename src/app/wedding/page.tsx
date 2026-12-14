@@ -8,6 +8,10 @@ export const dynamic = 'force-dynamic';
 
 const WARM = { from: '#EDE3D3', to: '#A07E3C' };
 
+// Imatge del hero (provisional, fàcilment canviable per una foto real).
+const HERO_IMG =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_345x0MX6Y2hUEF3iY8ftVaxrT0I/hf_20261214_122729_ae5baa65-9682-4ef8-aa9e-82b247db4bf1.png';
+
 const serveis = [
   {
     n: '01',
@@ -93,6 +97,7 @@ export default async function WeddingHome() {
               <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] shadow-veil ring-1 ring-champagne/25">
                 <GradientImage
                   alt="Casament"
+                  src={HERO_IMG}
                   from="#EFE2CB"
                   to={WARM.to}
                   sizes="(max-width: 1024px) 80vw, 40vw"
