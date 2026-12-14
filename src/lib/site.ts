@@ -26,6 +26,14 @@ export const site = {
     youtube: 'https://youtube.com/@360events.cat',
   },
   area: 'Catalunya',
+  /**
+   * Destí dels botons de "boda/casament" a 360events.cat.
+   * Mentre 360wedding.cat no estigui actiu, apunta a la pàgina interna
+   * /casaments. Quan el domini estigui en producció, només cal definir
+   * NEXT_PUBLIC_WEDDING_URL=https://360wedding.cat i tots els botons de boda
+   * portaran al nou lloc automàticament.
+   */
+  weddingUrl: process.env.NEXT_PUBLIC_WEDDING_URL || '/casaments',
 } as const;
 
 export type NavLink = { label: string; href: string };
@@ -42,7 +50,7 @@ export const navLinks: NavLink[] = [
 export const footerServices: NavLink[] = [
   { label: 'Contractació artística', href: '/artistes' },
   { label: 'Lloguer d’equips', href: '/lloguer-equips' },
-  { label: 'Casaments', href: '/casaments' },
+  { label: 'Casaments', href: site.weddingUrl },
   { label: 'Esdeveniments d’empresa', href: '/esdeveniments-empresa' },
   { label: 'Festes majors', href: '/festes-majors' },
 ];

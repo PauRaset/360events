@@ -3,13 +3,14 @@ import { Reveal } from '@/components/ui/Reveal';
 import { GradientImage } from '@/components/ui/GradientImage';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { IconHeart, IconBriefcase, IconConfetti, IconArrowRight } from '@/components/ui/Icons';
+import { site } from '@/lib/site';
 
 const types = [
   {
     Icon: IconHeart,
     title: 'Casaments',
     text: 'Música i producció per a un dia únic, de la cerimònia a la festa.',
-    href: '/casaments',
+    href: site.weddingUrl,
     from: '#002B7F',
     to: '#00B4FF',
   },
